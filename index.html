@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Crop Prediction</title>
+
+    <!-- RESPONSIVE META -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>🌾 Smart Crop Prediction System</h2>
+        <p class="subtitle">Enter soil & climate details</p>
+
+        <form method="POST">
+            <div class="grid">
+                <input type="number" step="any" name="Temparature" placeholder="Temperature (°C)" required>
+                <input type="number" step="any" name="Humidity" placeholder="Humidity (%)" required>
+
+                <input type="number" step="any" name="Moisture" placeholder="Moisture (%)" required>
+
+                <select name="Soil Type" required>
+                    <option value="">Select Soil Type</option>
+                    <option>Sandy</option>
+                    <option>Loamy</option>
+                    <option>Clayey</option>
+                    <option>Black</option>
+                    <option>Red</option>
+                </select>
+
+                <input type="number" step="any" name="Nitrogen" placeholder="Nitrogen" required>
+                <input type="number" step="any" name="Phosphorous" placeholder="Phosphorous" required>
+                <input type="number" step="any" name="Potassium" placeholder="Potassium" required>
+            </div>
+
+            <button type="submit">Predict Crop</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            🌱 Recommended Crop:
+            <span>{{ prediction }}</span>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
